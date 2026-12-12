@@ -44,11 +44,11 @@ require_once ROOT_PATH . 'config/database.php';
 // Include helper functions
 require_once ROOT_PATH . 'includes/functions.php';
 
-// Error reporting (set to 0 in production)
+// Error reporting (set to 0 in production; stream logs to stderr on container hosts like Render)
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
 ini_set('log_errors', 1);
-ini_set('error_log', ROOT_PATH . 'logs/error.log');
+ini_set('error_log', getenv('RENDER') ? 'php://stderr' : ROOT_PATH . 'logs/error.log');
 
 // Default timezone
 date_default_timezone_set('Africa/Tunis');

@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
         libssl-dev \
         pkg-config \
-    && pecl install mongodb \
+    && pecl install mongodb-1.20.1 \
     && docker-php-ext-enable mongodb \
     && apt-get purge -y --auto-remove libssl-dev pkg-config \
     && rm -rf /var/lib/apt/lists/*
@@ -35,6 +35,7 @@ RUN rm -rf \
 
 # Harden Apache: block web access to internal PHP directories & serve custom 404.php
 RUN printf '%s\n' \
+    'ServerName localhost' \
     'ServerTokens Prod' \
     'ServerSignature Off' \
     'ErrorDocument 404 /404.php' \

@@ -34,7 +34,8 @@ function getMongoClient() {
     if ($client === null) {
         try {
             $client = new MongoDB\Client(MONGODB_URI);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
+            error_log("MongoDB Connection Error: " . $e->getMessage());
             die("MongoDB Connection Error: " . $e->getMessage());
         }
     }
