@@ -4,6 +4,11 @@
  * Syrina Bee
  */
 
+// Buffer output so header() redirects and session cookies never fail
+if (!ob_get_level()) {
+    ob_start();
+}
+
 // Start session
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

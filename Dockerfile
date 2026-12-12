@@ -10,8 +10,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get purge -y --auto-remove libssl-dev pkg-config \
     && rm -rf /var/lib/apt/lists/*
 
-# Enable Apache rewrite & security headers
-RUN a2enmod rewrite headers
+# Enable Apache rewrite, security headers & production php.ini (output_buffering = 4096)
+RUN a2enmod rewrite headers \
+    && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && printf "output_buffering = 4096\nupload_max_filesize = 16M\npost_max_size = 16M\n" > "$PHP_INI_DIR/conf.d/syrina.ini"
 
 # Copy website application files into Apache web root
 COPY www/ /var/www/html/
