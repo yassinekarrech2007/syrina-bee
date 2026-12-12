@@ -1,0 +1,14 @@
+{
+    "name": "annahl/honey-shop",
+    "description": "Annahl Honey Shop - E-commerce website for selling honey online",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "mongodb/mongodb": "^1.15"
+    },
+    "autoload": {
+        "psr-4": {
+            "Annahl\\": "src/"
+        }
+    }
+}

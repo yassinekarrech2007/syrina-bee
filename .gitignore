@@ -1,0 +1,37 @@
+# Local backups & archives (never push to GitHub)
+backup.zip
+*.zip
+database_backup/
+
+# Old OVH home dotfiles & deployment scripts containing credentials
+.ovhconfig
+.bashrc
+.bash_profile
+.bash_logout
+www/init.php
+www/upload.py
+www/upload-expect.sh
+www/upload-now.sh
+www/deploy-router.sh
+www/start.sh
+
+# Local secrets & runtime logs
+.env
+.env.*
+www/config/database.local.php
+www/logs/*.log
+
+# Non-runtime vendor test suites & docs (keeps repo fast & lightweight)
+www/vendor/mongodb/mongodb/tests/
+www/vendor/mongodb/mongodb/docs/
+www/vendor/mongodb/mongodb/.evergreen/
+www/vendor/mongodb/mongodb/.github/
+www/vendor/mongodb/mongodb/mongo-orchestration/
+www/vendor/mongodb/mongodb/examples/
+www/vendor/mongodb/mongodb/tools/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
